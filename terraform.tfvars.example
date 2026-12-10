@@ -1,0 +1,47 @@
+# Rename this file to terraform.tfvars and fill in your real values.
+# NEVER commit terraform.tfvars to source control — add it to .gitignore.
+
+aws_region = "us-east-1"
+
+# Name of your existing EC2 key pair (no .pem extension)
+key_name = "sonar-key"
+
+# ---------------------------------------------------------------------------
+# Database credentials — use strong passwords in production
+# ---------------------------------------------------------------------------
+db_root_password = "mydbpassroot"
+db_name          = "laraveldb"
+db_user          = "laraveluser"
+db_password      = "mydbpassuser"
+
+# ---------------------------------------------------------------------------
+# S3 bucket — must be globally unique
+# ---------------------------------------------------------------------------
+s3_bucket_name = "aws-s3-bucket-lift-and-shift-120"
+
+# ---------------------------------------------------------------------------
+# Instance sizes (defaults are set in variables.tf; override here if needed)
+# ---------------------------------------------------------------------------
+# nginx_instance_type    = "t3.micro"
+# app_instance_type      = "t3.small"
+# mysql_instance_type    = "t3.small"
+# memcache_instance_type = "t3.micro"
+# jenkins_instance_type  = "t3.medium"
+# sonar_instance_type    = "t3.medium"
+
+# ---------------------------------------------------------------------------
+# AMI IDs — Amazon Linux 2 (all servers except SonarQube which uses Ubuntu)
+# Check the latest AMI for your region:
+#   aws ec2 describe-images --owners amazon --filters \
+#     "Name=name,Values=amzn2-ami-hvm-*-x86_64-gp2" \
+#     --query 'sort_by(Images,&CreationDate)[-1].ImageId' --output text
+# ---------------------------------------------------------------------------
+# nginx_ami    = "ami-0c02fb55956c7d316"
+# app_ami      = "ami-0c02fb55956c7d316"
+# memcache_ami = "ami-0c02fb55956c7d316"
+# mysql_ami    = "ami-0c02fb55956c7d316"
+# jenkins_ami  = "ami-0c02fb55956c7d316"
+# sonar_ami    = "ami-0557a15b87f6559cf"   # Ubuntu 22.04 LTS us-east-1
+
+project_name = "lift-and-shift"
+environment  = "production"
